@@ -1,0 +1,34 @@
+@if (loading()) {
+    <div class="loading-section">
+        <app-loader></app-loader>
+    </div>
+} @else if (error()) {
+    <div class="error-section">
+        <p class="error"> {{ error() }} </p>
+        <button (click)="loadPage(page())">Reintentar</button>
+    </div>
+} @else {
+    <div class="search-section">
+        <input type="search" #q placeholder="Buscar productos..." (keyup.enter)="buscar(q.value)">
+        <button (click)="buscar(q.value)">Buscar</button>
+        <button (click)="buscar('')">Limpiar</button>
+    </div>
+
+    @if (search()) {
+        <div class="results-section">
+            <p>Resultados para <strong>{{ search() }}</strong> </p>
+        </div>
+    }
+
+    <div class="products-section" [ngStyle]="{height: search() ? '70vh' : '75vh'}">
+        <app-product-list [products]="products()"></app-product-list>
+    </div>
+
+    <div class="pagination-section">
+        <app-pagination
+        [currentPage]="page()"
+        [totalPages]="totalPages()"
+        (pageChange)="loadPage($event)"
+        ></app-pagination>
+    </div>
+}
