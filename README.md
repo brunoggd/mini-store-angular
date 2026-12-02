@@ -77,3 +77,5 @@ Practicar y profundizar los conocimientos de Angular, especialmente en la creaci
 **Bruno González**
 
 Estudiante de la Tecnicatura Universitaria en Programación.
+
+[GitHub](https://github.com/brunoggd)
